@@ -1,0 +1,10 @@
+{
+  "package": "app.ea.mobile",
+  "code": 14,
+  "version": "1.5.1",
+  "minSdk": 26,
+  "size": 1290306,
+  "sha256": "49a8b68cb14a2dcdb3555fa3db81261bbc501fdf23c738fea496410858739881",
+  "notes": "새 버전이 나오면 알림을 보내 드려요. 설정에서 직접 확인하고 안전하게 업데이트할 수 있어요.",
+  "signature": "Vu5NyPj1Ju1sCo4GX7wq+D2e/HMHHowM8kVB7MBRbfKoyXu08dXCZb5fgEX/grpFrclPU0C+DqbWq9th94HuxUFB1u/9VJ+E2ctU7dU4s0RZpCY74MX5AYnMIA/j9M+pFRyy1KTM59nm8JbXQ4uvSOjwo6+Kf9csRl0mQqvgbVyiVgZKmnssa9KlBeHr6pFQuZna+AqMgxQM5Nl9RDc8OxIlual2p2HnBeiyMTg5Z0jaWLhW4nh6Frz8jKmSiZQCnISMGJ+GWjngOpmY3sckR8FG0MD6mVZ9dmkmeerq9RU02PKYE7LsKU4PkgSJhnNFsv6bWu8Q1Vjqr61nPkNLiGDwMiFho6vvu2ZBLs44wJ6zrzLbPGVAQbw77JJa3z8W58N+cTcJMBREIJzAWm3i426ie/B9uXnBasi+IiY3VaKlfdqXa21R7sFDyx/ojgz5Fapw4wDZ6TrFNQozrG00qMoH9PRL8/5KTHKcMC4Lg9+W1190nLfUBKXWbVphMoL3"
+}
