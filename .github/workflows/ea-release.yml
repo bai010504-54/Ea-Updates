@@ -21,16 +21,19 @@ jobs:
         run: |
           set -euo pipefail
           api="repos/$GH_REPO/contents"
-          get() { gh api -H 'Accept: application/vnd.github.raw+json' "$api/$1?ref=$GITHUB_SHA"; }
+          get() { curl -fsS --retry 3 --retry-all-errors --max-time 60 "https://raw.githubusercontent.com/$GH_REPO/$GITHUB_SHA/$1"; }
+          echo 'Reading signed release information'
           get candidate.json > c
           v=$(jq -er .version c)
           [[ "$v" =~ ^[0-9]{1,6}\.[0-9]{1,6}\.[0-9]{1,6}$ ]]
           apk=Ea-Mobile-$v.apk
+          echo "Checking $apk"
           get "$apk" > "$apk"
           jq -e '.package=="app.ea.mobile" and (.code|type=="number")' c
           test "$(stat -c%s "$apk")" = "$(jq -r .size c)"
           test "$(sha256sum "$apk" | cut -d' ' -f1)" = "$(jq -r .sha256 c)"
-          bt="$ANDROID_HOME/build-tools/35.0.0"
+          bt=$(find -L "$ANDROID_HOME/build-tools" -maxdepth 2 -name apksigner | sort -V | tail -1)
+          bt=$(dirname "$bt")
           "$bt/apksigner" verify --print-certs --print-certs-pem "$apk" > cert
           test "$(grep -c 'BEGIN CERTIFICATE' cert)" = 1
           grep -Fx 'Signer #1 certificate SHA-256 digest: 7d9d55f7dc3d25d3753e63e7b2f958593d9c2dd663582e57ddb262073ae387a5' cert
