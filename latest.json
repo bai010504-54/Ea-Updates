@@ -1,10 +1,10 @@
 {
   "package": "app.ea.mobile",
-  "code": 14,
-  "version": "1.5.1",
+  "code": 16,
+  "version": "1.5.3",
   "minSdk": 26,
-  "size": 1290306,
-  "sha256": "49a8b68cb14a2dcdb3555fa3db81261bbc501fdf23c738fea496410858739881",
-  "notes": "새 버전이 나오면 알림을 보내 드려요. 설정에서 직접 확인하고 안전하게 업데이트할 수 있어요.",
-  "signature": "Vu5NyPj1Ju1sCo4GX7wq+D2e/HMHHowM8kVB7MBRbfKoyXu08dXCZb5fgEX/grpFrclPU0C+DqbWq9th94HuxUFB1u/9VJ+E2ctU7dU4s0RZpCY74MX5AYnMIA/j9M+pFRyy1KTM59nm8JbXQ4uvSOjwo6+Kf9csRl0mQqvgbVyiVgZKmnssa9KlBeHr6pFQuZna+AqMgxQM5Nl9RDc8OxIlual2p2HnBeiyMTg5Z0jaWLhW4nh6Frz8jKmSiZQCnISMGJ+GWjngOpmY3sckR8FG0MD6mVZ9dmkmeerq9RU02PKYE7LsKU4PkgSJhnNFsv6bWu8Q1Vjqr61nPkNLiGDwMiFho6vvu2ZBLs44wJ6zrzLbPGVAQbw77JJa3z8W58N+cTcJMBREIJzAWm3i426ie/B9uXnBasi+IiY3VaKlfdqXa21R7sFDyx/ojgz5Fapw4wDZ6TrFNQozrG00qMoH9PRL8/5KTHKcMC4Lg9+W1190nLfUBKXWbVphMoL3"
+  "size": 1294402,
+  "sha256": "d8f4312f9830e2f5789b90ad39b2735e7260a68846ea781e2c64882f10af5c8b",
+  "notes": "에아 앱에서 바로 업데이트할 수 있도록 다운로드를 개선했어요. 통화 뒤 비행 복구와 가족 이름 표시를 고치고 새 몸짓 여섯 가지를 추가했어요.",
+  "signature": "qlUmP3mYLPZOGYVQfV00BC0IpvE4HOyEvW3eZAoEJy7IZC+7i+qhOiabGysj+KP6SwcyyBq+qOf4903/9NnGhnUMF1KtXaDvlVavZTtUkcS24jz0gXwnl9282i69q6iHB5ZWKAy+8vsqu0eQFWUuT/cClNDmZABI8YpBoT1WCbXE6Mk6aYFOp8NQv2atzUbu+xmmjL4NHsv6lFtfD3tQvJ2v0vdDgLOucb85T8B8Atlv98sq+fcyVjd0ZHObBZOBsZMhMMHCey+v8HXHbN+hMjexsHA4usiT1Gfy2crNG3quuFAUwvG8NZJkuvj/7hnOKO0CE5LyN9dCi2hpCjgENh2+SlMXsbd/i8s/wByyLJGUIGqMNHGgKD68D/e5aNr39OfLNidE6tnNPLKLBflvL0PePkdU8mCEmM0xXk6rQD2mtHWd3zDmFlsw5IJkmJkQ8KEPPZ8+rwpnt67JsIvvfe7MoEQ5aqRoFXgBr0a6lji1fUxe60CMmborq9Mv5Nf9"
 }
