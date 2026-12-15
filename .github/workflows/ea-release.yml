@@ -1,0 +1,55 @@
+name: Ea Mobile
+on:
+  push:
+    branches: [main]
+    paths: [candidate.json, .github/workflows/ea-release.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ea-release
+jobs:
+  release:
+    if: github.repository == 'bai010504-54/Ea-Updates' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify signed update, publish APK, then notify devices
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GH_REPO/contents"
+          get() { gh api -H 'Accept: application/vnd.github.raw+json' "$api/$1?ref=$GITHUB_SHA"; }
+          get candidate.json > c
+          v=$(jq -er .version c)
+          [[ "$v" =~ ^[0-9]{1,6}\.[0-9]{1,6}\.[0-9]{1,6}$ ]]
+          apk=Ea-Mobile-$v.apk
+          get "$apk" > "$apk"
+          jq -e '.package=="app.ea.mobile" and (.code|type=="number")' c
+          test "$(stat -c%s "$apk")" = "$(jq -r .size c)"
+          test "$(sha256sum "$apk" | cut -d' ' -f1)" = "$(jq -r .sha256 c)"
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          "$bt/apksigner" verify --print-certs --print-certs-pem "$apk" > cert
+          test "$(grep -c 'BEGIN CERTIFICATE' cert)" = 1
+          grep -Fx 'Signer #1 certificate SHA-256 digest: 7d9d55f7dc3d25d3753e63e7b2f958593d9c2dd663582e57ddb262073ae387a5' cert
+          openssl x509 -in cert -pubkey -noout > pub
+          jq -r .signature c | base64 -d > sig
+          jq -j '["EA-MOBILE-RELEASE/1",.package,.code,.version,.minSdk,.size,.sha256,.notes]|join("\n")' c |
+            openssl dgst -sha256 -verify pub -signature sig
+          gh api "$api/latest.json?ref=main" > feed
+          jq -r .content feed | base64 -d > old
+          jq -e --slurpfile old old '.code > $old[0].code or . == $old[0]' c
+          if ! gh release view "v$v" >/dev/null; then
+            jq -r .notes c > notes
+            gh release create "v$v" "$apk" --target "$GITHUB_SHA" --title "에아 $v" --notes-file notes
+          fi
+          curl -fsSL --proto '=https' --retry 4 --retry-all-errors --max-time 90 --max-filesize "$(stat -c%s "$apk")" \
+            "https://github.com/$GH_REPO/releases/download/v$v/$apk" -o check
+          cmp "$apk" check
+          gh api -H 'Accept: application/vnd.github.raw+json' "$api/candidate.json?ref=main" | cmp - c
+          if ! cmp -s old c; then
+            gh api -X PUT "$api/latest.json" -f branch=main -f sha="$(jq -r .sha feed)" \
+              -f message="Ea Mobile $v" -f content="$(base64 -w0 c)" --silent
+          fi
