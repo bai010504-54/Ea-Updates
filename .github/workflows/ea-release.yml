@@ -32,11 +32,15 @@ jobs:
           jq -e '.package=="app.ea.mobile" and (.code|type=="number")' c
           test "$(stat -c%s "$apk")" = "$(jq -r .size c)"
           test "$(sha256sum "$apk" | cut -d' ' -f1)" = "$(jq -r .sha256 c)"
-          bt=$(find -L "$ANDROID_HOME/build-tools" -maxdepth 2 -name apksigner | sort -V | tail -1)
-          bt=$(dirname "$bt")
-          "$bt/apksigner" verify --print-certs --print-certs-pem "$apk" > cert
+          signer="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          if [[ ! -x "$signer" ]]; then
+            signer=$(find -L "$ANDROID_HOME/build-tools" -maxdepth 2 -name apksigner | sort -V | tail -1)
+          fi
+          echo "Verifying APK with $signer"
+          "$signer" verify --verbose --print-certs-pem "$apk" | tee cert | grep -vE '^[A-Za-z0-9+/=]{10,}$'
           test "$(grep -c 'BEGIN CERTIFICATE' cert)" = 1
-          grep -Fx 'Signer #1 certificate SHA-256 digest: 7d9d55f7dc3d25d3753e63e7b2f958593d9c2dd663582e57ddb262073ae387a5' cert
+          openssl x509 -in cert -outform DER -out signer.der
+          echo '7d9d55f7dc3d25d3753e63e7b2f958593d9c2dd663582e57ddb262073ae387a5  signer.der' | sha256sum -c -
           openssl x509 -in cert -pubkey -noout > pub
           jq -r .signature c | base64 -d > sig
           jq -j '["EA-MOBILE-RELEASE/1",.package,.code,.version,.minSdk,.size,.sha256,.notes]|join("\n")' c |
