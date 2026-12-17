@@ -1,10 +1,10 @@
 {
   "package": "app.ea.mobile",
-  "code": 16,
-  "version": "1.5.3",
+  "code": 17,
+  "version": "1.5.4",
   "minSdk": 26,
-  "size": 1294402,
-  "sha256": "d8f4312f9830e2f5789b90ad39b2735e7260a68846ea781e2c64882f10af5c8b",
-  "notes": "에아 앱에서 바로 업데이트할 수 있도록 다운로드를 개선했어요. 통화 뒤 비행 복구와 가족 이름 표시를 고치고 새 몸짓 여섯 가지를 추가했어요.",
-  "signature": "qlUmP3mYLPZOGYVQfV00BC0IpvE4HOyEvW3eZAoEJy7IZC+7i+qhOiabGysj+KP6SwcyyBq+qOf4903/9NnGhnUMF1KtXaDvlVavZTtUkcS24jz0gXwnl9282i69q6iHB5ZWKAy+8vsqu0eQFWUuT/cClNDmZABI8YpBoT1WCbXE6Mk6aYFOp8NQv2atzUbu+xmmjL4NHsv6lFtfD3tQvJ2v0vdDgLOucb85T8B8Atlv98sq+fcyVjd0ZHObBZOBsZMhMMHCey+v8HXHbN+hMjexsHA4usiT1Gfy2crNG3quuFAUwvG8NZJkuvj/7hnOKO0CE5LyN9dCi2hpCjgENh2+SlMXsbd/i8s/wByyLJGUIGqMNHGgKD68D/e5aNr39OfLNidE6tnNPLKLBflvL0PePkdU8mCEmM0xXk6rQD2mtHWd3zDmFlsw5IJkmJkQ8KEPPZ8+rwpnt67JsIvvfe7MoEQ5aqRoFXgBr0a6lji1fUxe60CMmborq9Mv5Nf9"
+  "size": 1298498,
+  "sha256": "e690155c404d56a61254e0121708e6630501beaa589e2fe9efb69f382ec76c6c",
+  "notes": "에아 띄우기를 누르면 직접 비행을 종료할 때까지 비행 설정을 유지해요. 표시 권한이 잠시 끊겨도 권한이 돌아오면 자동으로 다시 날아다녀요. 에아가 보이지 않으면 비행 알림에서 ‘다시 표시’를 눌러 주세요. 두 번 눌러 잠시 숨기는 기능도 그대로 쓸 수 있어요.",
+  "signature": "mWDHDP0SH658JMTENTHv+onPfwH5ckiKOYLdND028RaR7d3uzkS3w3iaUjcK1Yzi1D67Ak3VgjKiJvdxq9Q09Nc7h9DDx6MA0JhU3ZiILFxDjxB4l7hP+uOdNuDgjKxZbTgTfW7iDT47zBEm53WaWsMmetGYkuRXaO3brIavpJrUptfi1wAHLuWjKPQv7YcBd98Vkr8JYafHSgP61jffRDljx5RPZZ2rCGxArW7UJZl8sryXN7SoCGkg5FxuqV5Bp3QVJk/QLz8PciTHENQh6WUkcuIz2eMcqa2rwvYGyBIx9+xxEk9VWBN7Wj5JFj2J6CUkvMAoROVUN/Wdfh13NGWDIx99rmCfw/K5YLA1lSn8kVegPrhff4zCpmtTBU/N1ImF843DdKiH0LQrv7jwhvFcj0VpbGK9Tyodo+zJlBiVY5CCxZVQjermPMY/Jyqc7XygRFlinJj+EJCh9N9Fe1dob3dPhMuGdT1Jb29vK/wx7/9PN1OtYOP0heRowgFS"
 }
